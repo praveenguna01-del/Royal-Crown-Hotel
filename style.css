@@ -1,0 +1,152 @@
+/* ===== GLOBAL ===== */
+    body { font-family: 'Segoe UI', sans-serif; }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ===== SHARED NAV ===== */
+    .main-nav {
+      background: linear-gradient(135deg, #0f4c5c, #148f77);
+      padding: 10px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky; top: 0; z-index: 999;
+    }
+    .main-nav .logo-text {
+      font-family: 'Georgia', serif;
+      color: #fff;
+      font-size: 1.6rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+    .main-nav ul li a, .main-nav ul li button {
+      color: #fff !important;
+      background: none;
+      border: none;
+      font-size: 1rem;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .main-nav ul li a:hover, .main-nav ul li button:hover { background: rgba(255,255,255,0.15); }
+    .main-nav ul li a.nav-active { background: rgba(255,255,255,0.25); font-weight: bold; }
+    .page-title-badge {
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+    }
+
+    /* ===== INDEX / HOME ===== */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f4c5c 0%, #148f77 50%, #1abc9c 100%);
+      min-height: 420px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: #fff; text-align: center;
+      padding: 60px 20px;
+    }
+    .hero-banner h1 { font-size: 3.5rem; font-weight: 700; font-family: Georgia, serif; }
+    .hero-banner p  { font-size: 1.3rem; opacity: .85; }
+    .about-section { padding: 60px 0; }
+    .facilities_area { background: linear-gradient(135deg, #0f4c5c, #1a5276); padding: 60px 20px; color: #fff; }
+    .facilities_item { background: rgba(255,255,255,0.1); border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .sec_h4 { color: #1abc9c; }
+    .title_w { color: #fff; font-weight: 700; font-size: 2rem; }
+    .mist { color: teal; font-family: Georgia, serif; }
+    .col1 p { color: teal; font-size: 17px; font-weight: 500; }
+    .col2 p { font-size: 17px; }
+    .amt { color: #148f77; }
+    .rest { color: teal; }
+    .teal { color: teal; }
+    .graph { font-size: 1.8rem; font-weight: bold; color: #148f77; margin-bottom: 20px; }
+    .cust { background: #f8f9fa; border-radius: 10px; padding: 30px; }
+    .cust_review { color: #555; font-size: 1rem; }
+    .person { font-weight: bold; color: teal; font-size: 1rem; }
+    .say { font-weight: bold; color: #2c3e50; }
+    .items { color: teal !important; font-weight: bold; }
+    .bg_img1 { background: linear-gradient(135deg, #0f4c5c, #148f77); color: #fff; padding: 40px 20px; margin-top: 40px; }
+    .bg_img1 a { color: #1abc9c; }
+    .main_logo { font-family: Georgia; font-style: italic; color: #1abc9c; }
+    .ph { color: #fff; }
+    .names { color: #1abc9c; font-weight: bold; }
+    hr.new { border-color: rgba(255,255,255,0.3); }
+    .nl-form .input { border-radius: 20px; }
+    .fa-fb { color: #3b5998; font-size: 1.5rem; cursor: pointer; }
+    .fa-tw { color: #1da1f2; font-size: 1.5rem; cursor: pointer; }
+    .fa-y  { color: #0e76a8; font-size: 1.5rem; cursor: pointer; }
+    .fa-ut { color: #ff0000; font-size: 1.5rem; cursor: pointer; }
+    .blog_2 { height: 70px; object-fit: cover; }
+    .blog_text { font-size: 14px; }
+    .virat { border-radius: 10px; max-height: 420px; object-fit: cover; }
+
+    /* ===== ROOMS ===== */
+    .roombg-hero {
+      background: linear-gradient(135deg, #0f4c5c, #148f77);
+      color: #fff; text-align: center;
+      padding: 80px 20px 40px;
+    }
+    .roombg-hero .note { font-size: 2.8rem; font-weight: 700; font-family: Georgia; }
+    .roombg-hero #cursive { font-size: 1.3rem; font-style: italic; opacity: .85; }
+    .roomType { color: teal; }
+
+    /* ===== BLOG ===== */
+    .font_head { font-size: 1.2rem; font-weight: bold; color: #148f77; }
+    .img-btm { font-size: 1rem; font-weight: 600; color: #2c3e50; margin-top: 6px; }
+    .text-head { font-size: 1.1rem; font-weight: 700; color: #2c3e50; }
+
+    /* ===== SIGNUP ===== */
+    .bg_text {
+      background: linear-gradient(135deg, #0f4c5c, #1abc9c);
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+    }
+    .quote-head { font-size: 1.5rem; font-weight: bold; color: #fff; }
+    .text-width { font-size: 1.2rem; line-height: 1.8; padding: 20px; }
+    .btn-grad { background: linear-gradient(135deg, #148f77, #1abc9c); border: none; color: #fff !important; }
+    .btn-grad:hover { background: linear-gradient(135deg, #0e6655, #148f77); color: #fff !important; }
+    .text_signup { color: #148f77; }
+    .allign { text-align: center; }
+
+    /* ===== BILLING ===== */
+    .bg-bill {
+      background: linear-gradient(135deg, #0f4c5c, #1abc9c);
+      min-height: 100vh;
+      border-radius: 0 20px 20px 0;
+    }
+    .bill { font-size: 2rem; font-weight: bold; color: teal; margin: 20px 0; }
+    .details { color: teal; font-weight: 600; }
+    .gradient { background: linear-gradient(135deg, #148f77, #1abc9c); color: #fff; }
+    .hirato { font-family: Georgia; font-size: 1.3rem; }
+    .heightOfModal { min-height: 300px; }
+    .display { padding: 20px; font-size: 1rem; }
+    .pay { background: linear-gradient(135deg, #148f77, #1abc9c) !important; border: none; }
+
+    /* ===== ADMIN ===== */
+    .nav-bg {
+      background: linear-gradient(135deg, #0f4c5c, #148f77);
+      padding: 10px 30px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-bg ul { list-style: none; display: flex; gap: 10px; margin: 0; padding: 0; }
+    .nav-bg ul li a { color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 4px; }
+    .nav-bg ul li a:hover, .nav-bg ul li a.active { background: rgba(255,255,255,0.2); }
+    .nav-bg .blog { color: #fff; font-weight: bold; font-size: 1.2rem; }
+    .sideBarBg { background: #f0f4f4; border-right: 2px solid #148f77; min-height: 80vh; padding-top: 20px; }
+    .sideBarBg .nav-link { color: #148f77; font-weight: 600; }
+    .sideBarBg .nav-link:hover, .sideBarBg .nav-link.active { background: #148f77; color: #fff; border-radius: 6px; }
+    .admin { font-size: 2.5rem; font-weight: bold; color: teal; }
+    #userInfo table, #bookingDetails table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    #userInfo th, #userInfo td, #bookingDetails th, #bookingDetails td {
+      padding: 10px 14px; border: 1px solid #dee2e6; text-align: left;
+    }
+    #userInfo th, #bookingDetails th { background: #148f77; color: #fff; }
+
+    /* section gap */
+    .section_gap { padding: 60px 0; }
+    .section_title { margin-bottom: 40px; }

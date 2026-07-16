@@ -1,0 +1,144 @@
+/* ========= PAGE NAVIGATION ========= */
+  const pages = ['home','rooms','blog','signup','billing','admin'];
+  const titles = {home:'Home',rooms:'Rooms',blog:'Blog',signup:'Register / Sign Up',billing:'Billing',admin:'Admin Page'};
+
+  function showPage(name) {
+    pages.forEach(p => {
+      document.getElementById('page-' + p).classList.remove('active');
+      const navEl = document.getElementById('nav-' + p);
+      if (navEl) navEl.classList.remove('nav-active');
+    });
+    document.getElementById('page-' + name).classList.add('active');
+    const navEl = document.getElementById('nav-' + name);
+    if (navEl) navEl.classList.add('nav-active');
+    document.getElementById('current-page-title').textContent = titles[name];
+    window.scrollTo(0, 0);
+    if (name === 'home') initCharts();
+    if (name === 'rooms') buildMoreRooms();
+    if (name === 'billing') setupBilling();
+    return false;
+  }
+
+  /* ========= CHARTS ========= */
+  let chartsInited = false;
+  function initCharts() {
+    if (chartsInited) return;
+    chartsInited = true;
+    new Chart(document.getElementById('chart').getContext('2d'), {
+      type: 'bar',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+        datasets: [{
+          label: 'Bookings',
+          data: [45,60,55,70,80,95],
+          backgroundColor: 'rgba(20,143,119,0.7)',
+          borderColor: '#148f77', borderWidth: 1
+        }]
+      },
+      options: { responsive: true, title: { display: true, text: 'Monthly Bookings' } }
+    });
+    new Chart(document.getElementById('chart1').getContext('2d'), {
+      type: 'pie',
+      data: {
+        labels: ['Family Room','King Room','Deluxe Room','Bachelor Room'],
+        datasets: [{
+          data: [30,25,28,17],
+          backgroundColor: ['#148f77','#1abc9c','#0f4c5c','#76d7c4']
+        }]
+      },
+      options: { responsive: true, title: { display: true, text: 'Room Popularity' } }
+    });
+  }
+
+  /* ========= MORE ROOMS ========= */
+  function buildMoreRooms() {
+    const container = document.getElementById('more-rooms-row');
+    if (container && container.children.length > 0) return;
+    const rooms = [
+      {name:'Double Room', adults:2, price:2000, img:'https://images.unsplash.com/photo-1505693314120-0d443867891c?w=600&q=80'},
+      {name:'Luxury Room', adults:2, price:2000, img:'https://images.unsplash.com/photo-1596436889106-be35e843f974?w=600&q=80'},
+      {name:'Deluxe Room', adults:3, price:3000, img:'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80'},
+      {name:'Premium Room', adults:5, price:2000, img:'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=600&q=80'},
+      {name:'Bachelor Room', adults:1, price:3000, img:'https://images.unsplash.com/photo-1586611292717-f828b167408c?w=600&q=80'},
+      {name:'Family Room', adults:2, price:1000, img:'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=600&q=80'},
+    ];
+    if (!container) return;
+    container.innerHTML = rooms.map(r => `
+      <div class="col-md-4 col-sm-6 mb-4">
+        <div class="card shadow p-3 rounded">
+          <div style="height:160px;border-radius:8px;overflow:hidden;"><img src="${r.img}" alt="${r.name}" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div>
+          <div class="card-body">
+            <h2 class="mist roomType" style="font-size:1.3rem;">${r.name}</h2><hr>
+            <div class="row">
+              <div class="col-5 col1"><p>Adults:</p><p>Capacity:</p><p>Price:</p></div>
+              <div class="col-7 col2"><p>${r.adults}</p><p>Max 3</p><h4 class="amt" style="font-size:1.1rem;">₹${r.price.toLocaleString()}<span class="text-secondary" style="font-size:13px;">/night</span></h4></div>
+            </div>
+            <button type="button" class="btn text-light btn-block mt-3 gradient" onclick="showPage('billing')">Book Now</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* ========= SIGNUP ========= */
+  function registerUser() {
+    const name = document.getElementById('reg-name').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const username = document.getElementById('reg-username').value.trim();
+    const password = document.getElementById('reg-password').value;
+    const msgEl = document.getElementById('signupMsg');
+    if (!name || !email || !username || !password) {
+      msgEl.innerHTML = '<div class="alert alert-danger">Please fill all fields.</div>';
+      return;
+    }
+    msgEl.innerHTML = '<div class="alert alert-success"><strong>Registered successfully!</strong> Welcome, ' + name + '!</div>';
+  }
+
+  /* ========= BILLING ========= */
+  function setupBilling() {
+    const modal = document.getElementById('billModal');
+    if (!modal) return;
+    modal.addEventListener('show.bs.modal', generateBillSummary);
+    $(document.getElementById('billModal')).on('show.bs.modal', generateBillSummary);
+  }
+
+  function generateBillSummary() {
+    const name = document.getElementById('bill-name').value || 'Guest';
+    const email = document.getElementById('bill-email').value || '-';
+    const mob = document.getElementById('bill-mob').value || '-';
+    const idtype = document.getElementById('bill-idtype').value;
+    const days = document.getElementById('bill-days').value;
+    const persons = document.getElementById('bill-persons').value;
+    const daysNum = parseInt(days) || 0;
+    const total = daysNum * 2000;
+    document.getElementById('billSummary').innerHTML = `
+      <table class="table table-bordered">
+        <tr><th>Name</th><td>${name}</td></tr>
+        <tr><th>Email</th><td>${email}</td></tr>
+        <tr><th>Mobile</th><td>${mob}</td></tr>
+        <tr><th>ID Proof</th><td>${idtype}</td></tr>
+        <tr><th>No. of Days</th><td>${days}</td></tr>
+        <tr><th>No. of Persons</th><td>${persons}</td></tr>
+        <tr><th>Room Rate</th><td>₹2,000/night</td></tr>
+        <tr class="table-success"><th><strong>Total Amount</strong></th><td><strong>₹${total.toLocaleString()}</strong></td></tr>
+      </table>
+      <p class="text-muted text-center mt-2"><i class="fas fa-lock mr-1"></i>Secure payment powered by Royal Crown Hotel</p>
+    `;
+  }
+
+  function printBill() {
+    const content = document.getElementById('billSummary').innerHTML;
+    const win = window.open('', '_blank');
+    win.document.write('<html><head><title>Royal Crown Hotel Receipt</title><link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"></head><body class="p-4"><h2>Royal Crown Hotel — Receipt</h2>' + content + '</body></html>');
+    win.document.close();
+    win.print();
+  }
+
+  /* ========= INIT ========= */
+  window.addEventListener('DOMContentLoaded', () => {
+    initCharts();
+    buildMoreRooms();
+    setupBilling();
+    // Attach billing modal trigger
+    $('#billModal').on('show.bs.modal', generateBillSummary);
+  });

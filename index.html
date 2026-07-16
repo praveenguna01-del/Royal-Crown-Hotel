@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Crown Hotel</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"
+    integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous" />
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+    integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"
+    integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
+  <script src="https://kit.fontawesome.com/683b4b40e3.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ==================== SHARED NAV ==================== -->
+<nav class="main-nav">
+  <span class="logo-text" onclick="showPage('home')"><i class="fas fa-crown"></i> Royal Crown Hotel</span>
+  <ul>
+    <li><a href="#" onclick="showPage('home')" id="nav-home" class="nav-active">Home</a></li>
+    <li><a href="#" onclick="showPage('rooms')" id="nav-rooms">Rooms</a></li>
+    <li><a href="#" onclick="showPage('blog')" id="nav-blog">Blog</a></li>
+    <li><a href="#" onclick="showPage('signup')" id="nav-signup">Register / Log In</a></li>
+    <li><a href="#" onclick="showPage('admin')" id="nav-admin">Admin</a></li>
+  </ul>
+  <span class="page-title-badge" id="current-page-title">Home</span>
+</nav>
+
+<!-- ==================== HOME PAGE ==================== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <div class="hero-banner">
+    <h1><i class="fas fa-crown"></i> Royal Crown Hotel</h1>
+    <p>Unlock to enjoy the view of Marine World</p>
+    <a href="#" class="btn btn-light mt-3" onclick="showPage('rooms')">View Rooms</a>
+  </div>
+
+  <!-- About -->
+  <div class="about-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <h6 style="color:teal;">About Us</h6>
+          <h2 class="mb-3">Welcome to <br>Royal Crown Hotel</h2>
+          <p class="text-secondary" style="font-size:17px;">
+            Royal Crown Hotel Pvt. Ltd., an ISO certified (Since 2024). We are in this field since the year 2018 and with vital experience of around 6 years, We are working as a team &amp; a role model for the naive. Over the years, its way hard to achieve the heights of success which the company is enjoying at present and at the global front along with a long list of happy &amp; satisfied customers based upon the strong foundation of a highly dedicated &amp; devoted team of staff members working their hearts out to leave any stone unturned towards Royal Crown Hotel pathway of success. The company has served clients from more than 15 countries by providing them with an array of services.
+          </p>
+        </div>
+        <div class="col-md-6 text-center">
+          <div class="row">
+            <div class="col-6">
+              <div style="background:linear-gradient(135deg,#148f77,#1abc9c);height:180px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem;" class="mb-2">
+                <i class="fas fa-hotel"></i>
+              </div>
+              <div style="background:linear-gradient(135deg,#0f4c5c,#148f77);height:200px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem;">
+                <i class="fas fa-swimmer"></i>
+              </div>
+            </div>
+            <div class="col-6">
+              <div style="background:linear-gradient(135deg,#1abc9c,#148f77);height:400px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:4rem;">
+                <i class="fas fa-umbrella-beach"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Facilities -->
+  <section class="facilities_area section_gap">
+    <div class="container">
+      <div class="section_title text-center">
+        <h2 class="title_w">Royal Facilities</h2>
+        <p style="color:rgba(255,255,255,0.8);">Who are in extremely love with eco friendly system.</p>
+      </div>
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="facilities_item">
+            <h4 class="sec_h4"><i class="fas fa-utensils"></i> <u>Restaurant</u></h4>
+            <p>This boutique luxury resort offers services designed to captivate the guests. Dining at the Club House Restaurant is an exquisite experience of Greek and Mediterranean cuisine.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="facilities_item">
+            <h4 class="sec_h4"><i class="fas fa-biking"></i> <u>Wellness Activity</u></h4>
+            <p>The pleasures of such a naturally beautiful place as Royal Crown Hotel offer much to the outdoors. Various wellness activities are available by appointment.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="facilities_item">
+            <h4 class="sec_h4"><i class="fas fa-swimmer"></i> <u>Swimming Pool</u></h4>
+            <p>Guests can relax by their own private pool, or spend their day at the private sandy beach. A state-of-the-art Gym and Watersports for all ages.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="facilities_item">
+            <h4 class="sec_h4"><i class="fas fa-theater-masks"></i> <u>Events</u></h4>
+            <p>A variety of activities feature regularly in our weekly programme of events, available by appointment to take full advantage of our pursuits.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="facilities_item">
+            <h4 class="sec_h4"><i class="fas fa-dumbbell"></i> <u>Gymnasium</u></h4>
+            <p>You can freshen up and head out to your Royal Crown Hotel adventure in our luxury locker rooms. Our spa &amp; fitness center is designed for guests ages 18+.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="facilities_item">
+            <h4 class="sec_h4"><i class="fas fa-glass-cheers"></i> <u>Bar</u></h4>
+            <p>The resort features a Music Lounge &amp; Weekend Disco Theque equipped with a light system. The zeal to dance &amp; enjoy is a welcome thought.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms Preview -->
+  <div style="height:80px;"></div>
+  <div class="container">
+    <div class="display-3 mb-3">Rooms &amp; Suites</div>
+    <p class="col-md-8 text-secondary" style="font-size:18px;">Our guests get to enjoy luxury in its true form. The suites measure 904 sq ft serving our prime motive of providing comfort and luxury at its very best.</p>
+    <div style="height:30px;"></div>
+    <div class="row">
+      <div class="col-md-6">
+        <div class="card shadow p-3 mb-4 bg-white rounded">
+          <div style="background:linear-gradient(135deg,#0f4c5c,#148f77);height:200px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:4rem;">
+            <i class="fas fa-bed"></i>
+          </div>
+          <div class="card-body">
+            <h2 class="mist">Family Room</h2><hr>
+            <div class="row">
+              <div class="col-5 col1"><p>Adults:</p><p>Categories:</p><p>Price:</p></div>
+              <div class="col-7 col2"><p>1-4</p><p>Single</p><h4>₹ 2000<span class="text-secondary" style="font-size:14px;">/night</span></h4></div>
+            </div>
+            <button class="btn btn-info btn-block mt-2" onclick="showPage('rooms')">Know More</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card shadow p-3 mb-4 bg-white rounded">
+          <div style="background:linear-gradient(135deg,#148f77,#1abc9c);height:200px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:4rem;">
+            <i class="fas fa-crown"></i>
+          </div>
+          <div class="card-body">
+            <h2 class="mist">Premium King Room</h2><hr>
+            <div class="row">
+              <div class="col-5 col1"><p>Adults:</p><p>Categories:</p><p>Price:</p></div>
+              <div class="col-7 col2"><p>1-3</p><p>Luxury</p><h4>₹ 3000<span class="text-secondary" style="font-size:14px;">/night</span></h4></div>
+            </div>
+            <button class="btn btn-info btn-block mt-2" onclick="showPage('rooms')">Know More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="height:80px;"></div>
+
+  <!-- Restaurant Menu Tabs -->
+  <div class="container-fluid px-4">
+    <h1 class="mb-4 text-center rest">Restaurant Menu <i class="fas fa-utensils"></i></h1>
+    <ul class="nav nav-tabs justify-content-center" id="menuTab" role="tablist">
+      <li class="nav-item"><a class="nav-link active items" data-toggle="tab" href="#tab-breakfast">Breakfast</a></li>
+      <li class="nav-item"><a class="nav-link items" data-toggle="tab" href="#tab-lunch">Lunch</a></li>
+      <li class="nav-item"><a class="nav-link items" data-toggle="tab" href="#tab-dinner">Dinner</a></li>
+      <li class="nav-item"><a class="nav-link items" data-toggle="tab" href="#tab-desserts">Desserts</a></li>
+    </ul>
+    <div class="tab-content pt-4">
+      <div class="tab-pane fade show active" id="tab-breakfast">
+        <div class="row">
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Pancake Stack" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Pancake Stack</h4><p>Fluffy pancakes with maple syrup and fresh berries.</p></div></div></div>
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=600&q=80" alt="Eggs Benedict" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Eggs Benedict</h4><p>Poached eggs, hollandaise sauce, and ham on toasted muffins.</p></div></div></div>
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?w=600&q=80" alt="Granola Bowl" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Granola Bowl</h4><p>Oats, honey, nuts, and seasonal fresh fruits.</p></div></div></div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="tab-lunch">
+        <div class="row">
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1546793665-c74683f339c1?w=600&q=80" alt="Caesar Salad" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Caesar Salad</h4><p>Crispy romaine, croutons and house-made Caesar dressing.</p></div></div></div>
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Indian Thali" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Indian Thali</h4><p>Assorted curries, dal, roti, rice, salad and dessert.</p></div></div></div>
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1598866594240-496cbc91b00b?w=600&q=80" alt="Tomato Pasta" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Tomato Pasta</h4><p>Al dente pasta in rich tomato basil sauce.</p></div></div></div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="tab-dinner">
+        <div class="row">
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80" alt="Grilled Steak" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Grilled Steak</h4><p>Prime cut steak with seasonal vegetables and herb butter.</p></div></div></div>
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Prawn Masala" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Prawn Masala</h4><p>Succulent prawns in a rich, aromatic masala gravy.</p></div></div></div>
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Tomato Egg Meat" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Tomato Egg Meat</h4><p>Chinese beef stir-fry in sweet tomato ketchup sauce.</p></div></div></div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="tab-desserts">
+        <div class="row">
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=600&q=80" alt="Orange Pan Cake" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Orange Pan Cake</h4><p>Fluffy pancakes scented with orange zest, heart-shaped.</p></div></div></div>
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=600&q=80" alt="Black Currant Ice Cream" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Black Currant Ice Cream</h4><p>French-style ice cream with fresh black currants and cream.</p></div></div></div>
+          <div class="col-md-4"><div class="card shadow p-3 mb-4 rounded"><div style="height:160px;border-radius:8px;overflow:hidden;"><img src="https://images.unsplash.com/photo-1536624737227-5a7f56a73d34?w=600&q=80" alt="Cheese Ball" style="width:100%;height:100%;object-fit:cover;border-radius:8px;"></div><div class="card-body"><h4 class="teal">Cheese Ball</h4><p>Golden fried cheese balls with herbed dipping sauce.</p></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="height:80px;"></div>
+
+  <!-- Testimonials -->
+  <div class="container-fluid px-4">
+    <div class="row align-items-center">
+      <div class="col-md-5 text-center">
+        <div style="background:linear-gradient(135deg,#0f4c5c,#148f77);height:380px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:5rem;">
+          <i class="fas fa-user-circle"></i>
+        </div>
+      </div>
+      <div class="col-md-6 p-4 cust">
+        <p style="font-size:18px;color:orange;">TESTIMONIALS</p>
+        <h2 class="say">What Do Customers Say About Us?</h2>
+        <hr>
+        <div id="testimonialCarousel" class="carousel slide" data-ride="carousel" data-interval="3000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <p style="font-weight:bold;color:teal;">Detailed Review ⭐⭐⭐⭐⭐</p>
+              <p class="cust_review">"A Good place for conducting marriage functions/receptions. Good seminar halls and executive rooms to stay with friends &amp; family. Awesome restaurant and a calm place to stay &amp; chill."</p>
+              <span class="person">— Arjun Murugan</span>
+            </div>
+            <div class="carousel-item">
+              <p style="font-weight:bold;color:teal;">Detailed Review ⭐⭐⭐⭐</p>
+              <p class="cust_review">"Comfortable stay. Away from bustle of vehicles. Clean and pleasant environment. Courteous staff."</p>
+              <span class="person">— Karthikeyan Rajan</span>
+            </div>
+            <div class="carousel-item">
+              <p style="font-weight:bold;color:teal;">Detailed Review ⭐⭐⭐⭐⭐</p>
+              <p class="cust_review">"Great place for a small wedding... Lots of spots for photography. Comfortable stay with really friendly staff... Food is freshly made. A lot of open space for kids."</p>
+              <span class="person">— Priya Sundaram</span>
+            </div>
+          </div>
+          <a class="carousel-control-prev" href="#testimonialCarousel" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" style="background-color:#148f77;border-radius:50%;"></span>
+          </a>
+          <a class="carousel-control-next" href="#testimonialCarousel" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" style="background-color:#148f77;border-radius:50%;"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="height:80px;"></div>
+
+  <!-- News & Events -->
+  <div class="container">
+    <h1 class="text-center mb-5 graph">Latest News &amp; Events</h1>
+    <div class="row">
+      <div class="col-md-6">
+        <div style="background:linear-gradient(135deg,#0f4c5c,#148f77);height:300px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:5rem;">
+          <i class="fas fa-newspaper"></i>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card border-0 mb-3">
+          <div class="row no-gutters align-items-center">
+            <div class="col-3"><div style="background:#e8f6f3;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">📰</div></div>
+            <div class="col-9"><div class="card-body"><h6 class="card-title text-secondary" style="font-size:13px;">Feb 22, 2024</h6><p class="blog_text">A Definitive Guide to the Best Dining.</p></div></div>
+          </div>
+        </div>
+        <div class="card border-0 mb-3">
+          <div class="row no-gutters align-items-center">
+            <div class="col-3"><div style="background:#fef9e7;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">✈️</div></div>
+            <div class="col-9"><div class="card-body"><h6 class="card-title text-secondary" style="font-size:13px;">Feb 28, 2024</h6><p class="blog_text">How These 5 People Found The Path to Their Dream Trip.</p></div></div>
+          </div>
+        </div>
+        <div class="card border-0 mb-3">
+          <div class="row no-gutters align-items-center">
+            <div class="col-3"><div style="background:#fdf2f8;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">⛵</div></div>
+            <div class="col-9"><div class="card-body"><h6 class="card-title text-secondary" style="font-size:13px;">Mar 12, 2024</h6><p class="blog_text">Our Secret Island Boat Tour Is Just for You.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="height:80px;"></div>
+
+  <!-- Statistics Charts -->
+  <div class="container">
+    <div class="graph">Royal Crown Hotel Statistics <i class="fas fa-chart-line"></i></div>
+    <div class="row mt-3">
+      <div class="col-md-6"><canvas id="chart"></canvas></div>
+      <div class="col-md-6"><canvas id="chart1"></canvas></div>
+    </div>
+  </div>
+  <div style="height:80px;"></div>
+
+  <!-- Footer -->
+  <div class="bg_img1">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h3 class="main_logo">Royal Crown Hotel</h3>
+          <h4 class="ph"><i class="fas fa-phone-alt"></i> +91-7654321098</h4>
+          <p><i class="far fa-envelope"></i> royalcrownhotel@gmail.com</p>
+          <p><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu</p>
+          <p>
+            <i class="fab fa-facebook-f ml-2 fa-fb"></i>
+            <i class="fab fa-twitter ml-3 fa-tw"></i>
+            <i class="fab fa-linkedin-in ml-3 fa-y"></i>
+            <i class="fab fa-youtube ml-3 fa-ut"></i>
+          </p>
+        </div>
+        <div class="col-md-2">
+          <h5 class="ph">Services</h5>
+          <p><i class="fa fa-caret-right"></i> Our Room</p>
+          <p><i class="fa fa-caret-right"></i> Restaurants</p>
+          <p><i class="fa fa-caret-right"></i> Payments</p>
+          <p><i class="fa fa-caret-right"></i> Events</p>
+        </div>
+        <div class="col-md-2">
+          <h4 class="ph">Links</h4>
+          <p><i class="fa fa-caret-right"></i> About Us</p>
+          <p><i class="fa fa-caret-right"></i> Our Rooms</p>
+          <p><i class="fa fa-caret-right"></i> Career</p>
+          <p><i class="fa fa-caret-right"></i> FAQs</p>
+        </div>
+        <div class="col-md-4">
+          <h4 class="mb-2 ph">Subscribe Our Newsletter</h4>
+          <span>Subscribe our newsletter to get notifications about new updates.</span>
+          <div style="height:20px;"></div>
+          <input type="email" class="form-control input" placeholder="Enter your email..." style="border-radius:20px;">
+        </div>
+      </div>
+      <hr class="new">
+      This Project is made by <span class="names">Royal Crown Hotel &copy; 2024</span>
+      <span class="float-right">Terms Of Use | Privacy Policy</span>
+    </div>
+  </div>
+</div><!-- /page-home -->
+
+
+<!-- ==================== ROOMS PAGE ==================== -->
+<div id="page-rooms" class="page">
+  <div class="roombg-hero">
+    <p class="note shadow">Luxurious Rooms</p>
+    <p id="cursive">For your Holiday <i class="fas fa-swimmer"></i></p>
+  </div>
+  <div style="height:60px;"></div>
+
+  <div class="container">
+    <!-- Family Room -->
+    <div class="card shadow rounded border-0 mb-5">
+      <div class="row no-gutters">
+        <div class="col-md-6">
+          <div style="height:400px;border-radius:12px 0 0 12px;overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" alt="Family Room" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card-body pl-5 pt-4">
+            <h2 class="mist roomType">Family Room</h2><hr>
+            <div class="row">
+              <div class="col-4 col1"><p>Adults:</p><p>Capacity:</p><p>Facilities:</p><p>Bed Type:</p><p>Price:</p></div>
+              <div class="col-8 col2"><p>4</p><p>Max 3</p><p>Closet, HD TV</p><p>One Bed</p><h3 class="amt">₹2000<span class="text-secondary">/night</span></h3></div>
+            </div>
+            <button class="btn text-light btn-lg btn-block mt-4 gradient" onclick="showPage('billing')">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Premium King Room -->
+    <div class="card shadow rounded border-0 mb-5">
+      <div class="row no-gutters">
+        <div class="col-md-6">
+          <div class="card-body p-5">
+            <h2 class="mist roomType">Premium King Room</h2><hr>
+            <div class="row">
+              <div class="col-4 col1"><p>Adults:</p><p>Capacity:</p><p>Facilities:</p><p>Bed Type:</p><p>Price:</p></div>
+              <div class="col-8 col2"><p>3</p><p>Max 3</p><p>Closet, HD TV</p><p>King Bed</p><h3 class="amt">₹2000<span class="text-secondary">/night</span></h3></div>
+            </div>
+            <button class="btn text-light btn-lg btn-block mt-3 gradient" onclick="showPage('billing')">Book Now</button>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div style="height:400px;border-radius:0 12px 12px 0;overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80" alt="Premium King Room" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deluxe Room -->
+    <div class="card shadow rounded border-0 mb-5">
+      <div class="row no-gutters">
+        <div class="col-md-6">
+          <div style="height:400px;border-radius:12px 0 0 12px;overflow:hidden;">
+            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80" alt="Deluxe Room" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card-body pl-5 pt-4">
+            <h2 class="mist roomType">Deluxe Room</h2><hr>
+            <div class="row">
+              <div class="col-4 col1"><p>Adults:</p><p>Capacity:</p><p>Facilities:</p><p>Bed Type:</p><p>Price:</p></div>
+              <div class="col-8 col2"><p>2</p><p>Max 3</p><p>Closet, HD TV</p><p>One Bed</p><h3 class="amt">₹3000<span class="text-secondary">/night</span></h3></div>
+            </div>
+            <button class="btn text-light btn-lg btn-block mt-4 gradient" onclick="showPage('billing')">Book Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- More Rooms -->
+  <div class="container-fluid px-4">
+    <div class="display-4 text-center mb-2">More Rooms</div>
+    <p class="text-secondary text-center mb-4" style="font-size:18px;">WE PROVIDE LUXURIOUS AC EXECUTIVE AND AC DELUXE ROOMS AT REASONABLE PRICES.</p>
+    <div class="row">
+      <div class="col-md-4 col-sm-6 mb-4" id="more-rooms-container">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+    <div class="row" id="more-rooms-row"></div>
+  </div>
+  <div style="height:60px;"></div>
+
+  <!-- Footer -->
+  <div class="bg_img1">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h3 class="main_logo">Royal Crown Hotel</h3>
+          <h4 class="ph"><i class="fas fa-phone-alt"></i> +91-7654321098</h4>
+          <p><i class="far fa-envelope"></i> royalcrownhotel@gmail.com</p>
+          <p><i class="fas fa-map-marker-alt"></i> Salem, Tamil Nadu</p>
+        </div>
+        <div class="col-md-2"><h5 class="ph">Services</h5><p>Our Room</p><p>Restaurants</p><p>Payments</p><p>Events</p></div>
+        <div class="col-md-2"><h4 class="ph">Links</h4><p>About Us</p><p>Our Rooms</p><p>Career</p><p>FAQs</p></div>
+        <div class="col-md-4">
+          <h4 class="mb-2 ph">Subscribe Our Newsletter</h4>
+          <span>Subscribe to get notifications about new updates.</span>
+          <div style="height:20px;"></div>
+          <input type="email" class="form-control" placeholder="Enter your email..." style="border-radius:20px;">
+        </div>
+      </div>
+      <hr class="new">
+      This Project is made by <span class="names">Royal Crown Hotel &copy; 2024</span>
+      <span class="float-right">Terms Of Use | Privacy Policy</span>
+    </div>
+  </div>
+</div><!-- /page-rooms -->
+
+
+<!-- ==================== BLOG PAGE ==================== -->
+<div id="page-blog" class="page">
+  <div style="height:30px;"></div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-8">
+        <!-- Blog Post 1 -->
+        <div style="background:linear-gradient(135deg,#0f4c5c,#148f77);height:240px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:4rem;margin-bottom:10px;">
+          <i class="fas fa-building"></i>
+        </div>
+        <p class="img-btm text-head">Google inks pact for new 35-storey office</p>
+        <p class="text-muted">That dominion stars lights dominion divide years for fourth have don't stars is that he earth it first without heaven in place seed it second morning saying.</p>
+        <p class="text-muted"><i class="fas fa-user-alt"></i> Travel, lifestyle | <i class="fas fa-comments"></i> Comments</p>
+        <hr>
+        <!-- Blog Post 2 -->
+        <div style="background:linear-gradient(135deg,#148f77,#1abc9c);height:240px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:4rem;margin-bottom:10px;">
+          <i class="fas fa-mountain"></i>
+        </div>
+        <p class="img-btm text-head">5 Hotels Near Solan That Are Simply Worth Staying At</p>
+        <p class="text-muted">A trip to Solan is always a fascinating one, every year many youngsters and families plan a trip to visit there. It is purely because of the atmosphere of the Northern Himalayan region.</p>
+        <p class="text-muted"><i class="fas fa-user-alt"></i> Travel, lifestyle | <i class="fas fa-comments"></i> Comments</p>
+        <hr>
+        <!-- Blog Post 3 -->
+        <div style="background:linear-gradient(135deg,#1a5276,#2980b9);height:240px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:4rem;margin-bottom:10px;">
+          <i class="fas fa-place-of-worship"></i>
+        </div>
+        <p class="img-btm text-head">9 Best Hotels In Somnath: Guide To Your 2021 Vacation Hotspots</p>
+        <p class="text-muted">Somnath is a significant pilgrimage centre and a major tourist spot in Gujarat on account of being a Triveni Sangam.</p>
+        <p class="text-muted"><i class="fas fa-user-alt"></i> Travel, lifestyle | <i class="fas fa-comments"></i> Comments</p>
+        <hr>
+        <!-- Blog Post 4 -->
+        <div style="background:linear-gradient(135deg,#6c3483,#9b59b6);height:240px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:4rem;margin-bottom:10px;">
+          <i class="fas fa-paw"></i>
+        </div>
+        <p class="img-btm text-head">8 Amazing Hotels Near Kabini That Are Ideal Accommodation Options</p>
+        <p class="text-muted">Kabini, an initial private hunting area for the British, is an extremely popular wildlife destination today. It offers exquisite wildlife habitat, beautiful flora and fauna. Declared one of the best wildlife sanctuaries in Karnataka.</p>
+        <p class="text-muted"><i class="fas fa-user-alt"></i> Travel, lifestyle | <i class="fas fa-comments"></i> Comments</p>
+        <hr>
+      </div>
+
+      <div class="col-md-1"></div>
+      <div class="col-md-3">
+        <p class="font_head">Category</p><hr>
+        <p>Restaurant food (37)</p><hr>
+        <p>Travel News (10)</p><hr>
+        <p>Modern Technologies (03)</p><hr>
+        <p>Product (11)</p><hr>
+        <p>Inspiration (21)</p><hr>
+        <p>Health Care (21)</p>
+        <div style="height:40px;"></div>
+        <p class="font_head">Recent Posts</p><hr>
+        <div class="d-flex align-items-center mb-3">
+          <div style="width:60px;height:50px;background:#e8f6f3;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">🌊</div>
+          <div class="ml-3"><div>From life was you fish...</div><small class="text-muted">January 12, 2024</small></div>
+        </div>
+        <div class="d-flex align-items-center mb-3">
+          <div style="width:60px;height:50px;background:#e8f0fe;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">🔭</div>
+          <div class="ml-3"><div>The Amazing Hubble</div><small class="text-muted">January 22, 2024</small></div>
+        </div>
+        <div class="d-flex align-items-center mb-3">
+          <div style="width:60px;height:50px;background:#fef9e7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">🌌</div>
+          <div class="ml-3"><div>Astronomy Or Astrology</div><small class="text-muted">3 hours ago</small></div>
+        </div>
+        <div class="d-flex align-items-center mb-3">
+          <div style="width:60px;height:50px;background:#fdf2f8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;">🪐</div>
+          <div class="ml-3"><div>Asteroids telescope</div><small class="text-muted">January 25, 2024</small></div>
+        </div>
+        <div style="height:40px;"></div>
+        <div class="font_head">Tag Clouds</div><hr>
+        <span class="badge badge-info mr-1 mb-1">Project</span>
+        <span class="badge badge-info mr-1 mb-1">Love</span>
+        <span class="badge badge-info mr-1 mb-1">Technology</span>
+        <span class="badge badge-info mr-1 mb-1">travel</span>
+        <span class="badge badge-info mr-1 mb-1">Restaurant</span>
+        <span class="badge badge-info mr-1 mb-1">lifestyle</span>
+        <span class="badge badge-info mr-1 mb-1">design</span>
+        <span class="badge badge-info mr-1 mb-1">illustration</span>
+        <div style="height:40px;"></div>
+        <div class="font_head">Instagram Feed</div><hr>
+        <div class="row">
+          <div class="col-4 mb-2"><div style="background:#e8f6f3;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🏖️</div></div>
+          <div class="col-4 mb-2"><div style="background:#fef9e7;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🌅</div></div>
+          <div class="col-4 mb-2"><div style="background:#fdf2f8;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🏊</div></div>
+          <div class="col-4 mb-2"><div style="background:#e8f0fe;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🌴</div></div>
+          <div class="col-4 mb-2"><div style="background:#f9ebea;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🍹</div></div>
+          <div class="col-4 mb-2"><div style="background:#e8f8f5;height:60px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;">🌿</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blog Footer -->
+  <div class="bg_img1 mt-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3"><h3 class="main_logo">Royal Crown Hotel</h3><p>+91-7654321098</p><p>royalcrownhotel@gmail.com</p><p>Salem, Tamil Nadu</p></div>
+        <div class="col-md-2"><h5 class="ph">Services</h5><p>Our Room</p><p>Restaurants</p><p>Payments</p><p>Events</p></div>
+        <div class="col-md-2"><h4 class="ph">Links</h4><p>About Us</p><p>Our Rooms</p><p>Career</p><p>FAQs</p></div>
+        <div class="col-md-4"><h4 class="mb-2 ph">Subscribe Our Newsletter</h4><span>Subscribe to get notifications.</span><div style="height:15px;"></div><input type="email" class="form-control" placeholder="Enter your email..." style="border-radius:20px;"></div>
+      </div>
+      <hr class="new">
+      This Project is made by <span class="names">Royal Crown Hotel &copy; 2024</span>
+      <span class="float-right">Terms Of Use | Privacy Policy</span>
+    </div>
+  </div>
+</div><!-- /page-blog -->
+
+
+<!-- ==================== SIGNUP PAGE ==================== -->
+<div id="page-signup" class="page">
+  <div class="container-fluid" style="min-height:calc(100vh - 60px);">
+    <div class="row" style="min-height:calc(100vh - 60px);">
+      <div class="col-md-8 bg_text">
+        <div class="text-width">
+          <span class="quote-head">Hospitality:</span><br>
+          "Making Your guests Feel like they're at home,<br>even if you wish they were"
+        </div>
+      </div>
+      <div class="col-md-4 p-4" style="background:#fff;">
+        <h1 class="mt-2 mb-3 text_signup"><u>Sign Up</u></h1>
+        <div class="form-group">
+          <label class="text">Full Name</label>
+          <input type="text" class="form-control" id="reg-name" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label class="text">Email address</label>
+          <input type="email" class="form-control" id="reg-email" placeholder="your@email.com" />
+          <small class="form-text text-muted">We'll never share your email with anyone else.</small>
+        </div>
+        <div class="form-group">
+          <label class="text">User Name</label>
+          <input type="text" class="form-control" id="reg-username" placeholder="username" />
+        </div>
+        <div class="form-group">
+          <label class="text">Password</label>
+          <input type="password" class="form-control" id="reg-password" placeholder="••••••••" />
+        </div>
+        <small class="text-muted d-block mb-3">By clicking Sign Up, you agree to our Terms, Data Policy and Cookie Policy. You may receive SMS notifications from us and can opt out at any time.</small>
+        <div class="row">
+          <div class="col-6">
+            <button type="button" class="btn btn-block btn-grad text" onclick="registerUser()">Sign Up</button>
+          </div>
+          <div class="col-6">
+            <button type="button" class="btn btn-block btn-grad" onclick="showPage('home')">Log In</button>
+          </div>
+        </div>
+        <div class="mt-4 text-center">
+          <p class="allign text-muted">Or Sign Up Using</p>
+          <i class="fab fa-facebook-f ml-3 fa-fb"></i>
+          <i class="fab fa-twitter ml-3 fa-tw"></i>
+          <i class="fab fa-google ml-3" style="color:#ea4335;font-size:1.5rem;cursor:pointer;"></i>
+        </div>
+        <div id="signupMsg" class="mt-3"></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-signup -->
+
+
+<!-- ==================== BILLING PAGE ==================== -->
+<div id="page-billing" class="page">
+  <div class="container mt-4">
+    <div class="row">
+      <div class="col-md-6 bg-bill d-none d-md-block" style="min-height:600px;"></div>
+      <div class="col-md-1"></div>
+      <div class="col-md-5">
+        <div class="bill"><u>Billing</u></div>
+        <div class="form-group">
+          <label class="details">Name</label>
+          <input type="text" class="form-control" id="bill-name" />
+        </div>
+        <div class="form-group">
+          <label class="details">Email</label>
+          <input type="email" class="form-control" id="bill-email" />
+        </div>
+        <div class="form-group">
+          <label class="details">Mobile Number</label>
+          <input type="tel" class="form-control" id="bill-mob" />
+        </div>
+        <div class="form-row">
+          <div class="form-group col-6">
+            <label class="details">ID Proof</label>
+            <select class="form-control" id="bill-idtype">
+              <option>Select</option>
+              <option>Aadhar Card</option>
+              <option>Pan Card</option>
+              <option>Driving License</option>
+              <option>Voter ID</option>
+            </select>
+          </div>
+          <div class="form-group col-6">
+            <label class="details">ID Number</label>
+            <input type="number" class="form-control" id="bill-idnum" />
+          </div>
+          <div class="form-group col-6">
+            <label class="details">No. of Days</label>
+            <select class="form-control" id="bill-days">
+              <option>Select</option>
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option><option>6</option><option>7</option>
+            </select>
+          </div>
+          <div class="form-group col-6">
+            <label class="details">No. of Persons</label>
+            <select class="form-control" id="bill-persons">
+              <option>Select</option>
+              <option>1</option><option>2</option><option>3</option>
+              <option>4</option><option>5</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-block mt-2 text-bolder pay text-white" data-toggle="modal" data-target="#billModal">
+          Pay <i class="fas fa-credit-card ml-2"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div style="height:50px;"></div>
+
+  <!-- Billing Modal -->
+  <div class="modal fade" id="billModal" tabindex="-1" role="dialog" aria-labelledby="billModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+      <div class="modal-content heightOfModal">
+        <div class="modal-header gradient">
+          <h5 class="modal-title" id="billModalTitle">
+            <i class="fab fa-pied-piper"></i><span class="hirato pl-2">Royal Crown Hotel</span> — Payment Summary
+          </h5>
+          <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body display" id="billSummary">
+          Summary will appear here.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-success" onclick="printBill()"><i class="fas fa-print mr-1"></i>Print Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-billing -->
+
+
+<!-- ==================== ADMIN PAGE ==================== -->
+<div id="page-admin" class="page">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="nav flex-column nav-pills col-md-2 sideBarBg" id="adminTab" role="tablist">
+        <a class="nav-link active" data-toggle="pill" href="#admin-home">Home</a>
+        <a class="nav-link" data-toggle="pill" href="#admin-users">Users</a>
+        <a class="nav-link" data-toggle="pill" href="#admin-bookings">Booking Details</a>
+      </div>
+      <div class="tab-content col-md-10">
+        <div class="tab-pane fade show active" id="admin-home">
+          <div class="admin text-center pt-5">
+            Hello Admin 👋
+            <div style="height:20px;"></div>
+            <div class="row justify-content-center mt-4">
+              <div class="col-md-3 mb-3"><div class="card shadow p-4 text-center border-0"><h2 style="color:teal;">12</h2><p class="text-muted">Total Users</p></div></div>
+              <div class="col-md-3 mb-3"><div class="card shadow p-4 text-center border-0"><h2 style="color:teal;">7</h2><p class="text-muted">Active Bookings</p></div></div>
+              <div class="col-md-3 mb-3"><div class="card shadow p-4 text-center border-0"><h2 style="color:teal;">₹84,000</h2><p class="text-muted">Total Revenue</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="admin-users">
+          <div id="userInfo" class="p-3">
+            <h4 style="color:teal;">Registered Users</h4>
+            <table>
+              <tr><th>#</th><th>Name</th><th>Email</th><th>Username</th><th>Status</th></tr>
+              <tr><td>1</td><td>Arjun Murugan</td><td>arjun@example.com</td><td>arjun_m</td><td><span class="badge badge-success">Active</span></td></tr>
+              <tr><td>2</td><td>Karthikeyan Rajan</td><td>karthik@example.com</td><td>karthik_r</td><td><span class="badge badge-success">Active</span></td></tr>
+              <tr><td>3</td><td>Selvam Pillai</td><td>selvam@example.com</td><td>selvam_p</td><td><span class="badge badge-warning">Pending</span></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="admin-bookings">
+          <div id="bookingDetails" class="p-3">
+            <h4 style="color:teal;">Booking Details</h4>
+            <table>
+              <tr><th>#</th><th>Guest Name</th><th>Room</th><th>Days</th><th>Persons</th><th>Amount</th><th>Status</th></tr>
+              <tr><td>1</td><td>Arjun Murugan</td><td>Premium King</td><td>3</td><td>2</td><td>₹6,000</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+              <tr><td>2</td><td>Karthikeyan Rajan</td><td>Family Room</td><td>5</td><td>4</td><td>₹10,000</td><td><span class="badge badge-info">Check-in</span></td></tr>
+              <tr><td>3</td><td>Selvam Pillai</td><td>Deluxe Room</td><td>2</td><td>1</td><td>₹6,000</td><td><span class="badge badge-warning">Pending</span></td></tr>
+              <tr><td>4</td><td>Priya Sundaram</td><td>Bachelor Room</td><td>1</td><td>1</td><td>₹3,000</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-admin -->
+
+
+<script src="script.js"></script>
+</body>
+</html>
